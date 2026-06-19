@@ -2,22 +2,79 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Light theme (default values) — channels are "R G B" for <alpha-value> support. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: 248 247 244; /* #F8F7F4 warm off-white */
+  --text: 26 26 26; /* #1A1A1A */
+  --card: 255 255 255; /* #FFFFFF */
+  --line: 229 226 218; /* #E5E2DA */
+  --muted: 138 138 114; /* #8A8A72 */
+  --brand: 27 77 62; /* #1B4D3E jungle (headings/links) */
+  --jungle-50: 234 241 238; /* #EAF1EE */
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark theme */
+.dark {
+  --bg: 14 21 18; /* deep jungle-black */
+  --text: 236 234 227; /* warm off-white */
+  --card: 22 32 27; /* dark slate-green surface */
+  --line: 42 53 47;
+  --muted: 156 165 157;
+  --brand: 124 196 168; /* mint — readable heading/link on dark */
+  --jungle-50: 30 45 38; /* dark green chip */
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: rgb(var(--text));
+  background: rgb(var(--bg));
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-jungle/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-jungle text-white hover:bg-jungle-700 shadow-sm;
+  }
+  .btn-accent {
+    @apply btn bg-sun text-jungle-800 hover:bg-sun-dark;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-card text-ink hover:border-jungle/40 hover:text-brand;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-card px-4 py-3 text-ink placeholder:text-muted/70 focus:border-jungle/60 focus:outline-none focus:ring-2 focus:ring-jungle/15;
+  }
+
+  .price-num {
+    @apply font-mono tabular-nums;
+  }
 }
 
 @layer utilities {
